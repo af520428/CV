@@ -1,0 +1,62 @@
+# 手动上传到 GitHub（网络 / 浏览器登录失败时用）
+
+## 原因
+
+`gh auth login` 浏览器登录需要能访问 `github.com`。超时说明当前网络连不上 GitHub（防火墙、校园网、地区限制等）。
+
+## 方法一：Token 登录（推荐）
+
+### 1. 获取 Token
+
+用 **VPN** 或 **手机热点** 打开：
+
+https://github.com/settings/tokens
+
+点击 **Generate new token (classic)**，勾选 **repo**，生成后复制 token（`ghp_` 开头，只显示一次）。
+
+### 2. 用 Token 登录
+
+PowerShell 执行（把 `你的token` 换成真实 token）：
+
+```powershell
+cd e:\CV\pin-clipboard
+"你的token" | & "C:\Program Files\GitHub CLI\gh.exe" auth login --with-token
+```
+
+### 3. 创建仓库并推送
+
+```powershell
+& "C:\Program Files\GitHub CLI\gh.exe" repo create PinClipboard --public --source=. --remote=origin --push
+```
+
+---
+
+## 方法二：纯 Git（不用 gh）
+
+### 1. 网页上手动建仓库
+
+GitHub 网页 → New repository → 名字填 `PinClipboard` → **不要**勾选 README → Create
+
+### 2. 推送代码
+
+```powershell
+cd e:\CV\pin-clipboard
+git remote add origin https://github.com/你的GitHub用户名/PinClipboard.git
+git push -u origin main
+```
+
+提示输入密码时，**粘贴 token**（不是 GitHub 登录密码）。
+
+---
+
+## 方法三：双击脚本
+
+修好后的 `upload-github.bat` 会提示你粘贴 Token，不再走浏览器。
+
+---
+
+## 仍然 push 失败？
+
+- 全程开 VPN 再试
+- 检查公司 / 校园网是否封了 GitHub
+- 用手机热点试一次
