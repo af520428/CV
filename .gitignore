@@ -1,0 +1,12 @@
+# Build output
+PinClipboard.exe
+
+# Python (optional alternate version)
+venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
