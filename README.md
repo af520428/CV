@@ -19,7 +19,7 @@ Win+V 一点别的窗口就消失？PinClipboard 始终浮在最上层，跨应�
 1. 运行 `build.bat` 生成 `PinClipboard.exe`
 2. 双击 `PinClipboard.exe` 即可
 
-或下载 [Releases](https://github.com/USER/PinClipboard/releases) 中的 exe（如有）。
+或运行 `build.bat` 自行编译 exe。
 
 ### 开发模式
 
